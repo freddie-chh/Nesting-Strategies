@@ -1,0 +1,441 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #378ADD;
+  --color-success: #639922;
+  --color-warning: #BA7517;
+  --color-danger: #E24B4A;
+  --color-purple: #7F77DD;
+}
+
+:root {
+  color: #f3f4f6;
+  background: #0d0e12;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #0d0e12;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.dashboard-page {
+  width: min(100%, 1320px);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 32px 28px 48px;
+  box-sizing: border-box;
+  color: #f3f4f6;
+}
+
+.dashboard-header,
+.section-heading,
+.market-toolbar,
+.market-toolbar-actions,
+.ticker-search > div,
+.chart-readout {
+  display: flex;
+  align-items: center;
+}
+
+.dashboard-header {
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.dashboard-header h1,
+.section-heading h2 {
+  margin: 0;
+  letter-spacing: 0;
+  color: #f9fafb;
+}
+
+.dashboard-header h1 {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+.dashboard-header p,
+.section-heading p {
+  margin: 5px 0 0;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.primary-command {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid #4f46e5;
+  border-radius: 6px;
+  color: #fff;
+  background: #4f46e5;
+  cursor: pointer;
+}
+
+.market-workspace,
+.strategy-overview {
+  border: 1px solid #1f222a;
+  border-radius: 8px;
+  background: #13151a;
+}
+
+.market-workspace {
+  overflow: hidden;
+}
+
+.market-toolbar {
+  min-height: 68px;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #1f222a;
+  box-sizing: border-box;
+}
+
+.ticker-search label {
+  display: block;
+  margin-bottom: 5px;
+  color: #6b7280;
+  font-size: 10px;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.ticker-search > div {
+  gap: 5px;
+}
+
+.ticker-search input {
+  width: 106px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #2e333d;
+  border-radius: 5px;
+  outline: none;
+  color: #f9fafb;
+  background: #0d0e12;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.ticker-search input:focus {
+  border-color: #818cf8;
+}
+
+.ticker-search button,
+.chart-controls button,
+.section-heading button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #2e333d;
+  border-radius: 5px;
+  color: #9ca3af;
+  background: #17191f;
+  cursor: pointer;
+}
+
+.market-toolbar-actions {
+  min-width: 0;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.timeframe-selector,
+.chart-controls {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid #2e333d;
+  border-radius: 6px;
+  background: #0d0e12;
+}
+
+.timeframe-selector button {
+  min-width: 36px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  color: #6b7280;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.timeframe-selector button.is-active {
+  color: #fff;
+  background: #2e333d;
+}
+
+.chart-controls button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+}
+
+.ticker-search button:hover,
+.chart-controls button:hover,
+.section-heading button:hover,
+.timeframe-selector button:hover {
+  color: #fff;
+  background: #2e333d;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.candlestick-chart {
+  position: relative;
+  min-width: 0;
+}
+
+.chart-readout {
+  min-height: 36px;
+  gap: 13px;
+  padding: 8px 14px 0;
+  box-sizing: border-box;
+  color: #6b7280;
+  font-size: 11px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.chart-readout strong {
+  color: #d1d5db;
+  font-weight: 500;
+}
+
+.chart-readout .chart-symbol {
+  color: #f9fafb;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.candlestick-chart-canvas {
+  width: 100%;
+  height: 470px;
+}
+
+.chart-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 506px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.chart-loading .ti-loader-2 {
+  animation: chart-spin 0.9s linear infinite;
+}
+
+@keyframes chart-spin {
+  to { transform: rotate(360deg); }
+}
+
+.dashboard-error {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 12px 16px;
+  padding: 10px 12px;
+  border: 1px solid #7f1d1d;
+  border-radius: 5px;
+  color: #fca5a5;
+  background: rgba(127, 29, 29, 0.18);
+  font-size: 12px;
+}
+
+.strategy-overview {
+  margin-top: 18px;
+  padding: 16px;
+}
+
+.section-heading {
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.strategy-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.strategy-list > button {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 9px 11px;
+  border: 1px solid #1f222a;
+  border-radius: 6px;
+  text-align: left;
+  color: #f3f4f6;
+  background: #0d0e12;
+  cursor: pointer;
+}
+
+.strategy-list > button:hover {
+  border-color: #3a3f4b;
+}
+
+.strategy-list span:not(.strategy-status) {
+  min-width: 0;
+}
+
+.strategy-list strong,
+.strategy-list small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.strategy-list strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.strategy-list small {
+  margin-top: 3px;
+  color: #6b7280;
+  font-size: 10px;
+}
+
+.strategy-status {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.strategy-empty {
+  padding: 34px 12px;
+  border: 1px dashed #2e333d;
+  border-radius: 6px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* Strategy builder: collapse the side column under the rule stack on
+   narrow screens so nested groups keep enough horizontal room. */
+@media (max-width: 900px) {
+  .responsive-builder-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 980px) {
+  .market-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .market-toolbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .timeframe-selector {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    display: block !important;
+  }
+
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 8px !important;
+    padding: 8px 10px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid #1f222a;
+    overflow-x: auto;
+  }
+
+  .app-brand {
+    margin: 0 !important;
+    padding: 6px !important;
+  }
+
+  .app-brand span,
+  .app-profile {
+    display: none !important;
+  }
+
+  .app-navigation {
+    width: auto !important;
+    flex: 1;
+    flex-direction: row !important;
+    gap: 3px !important;
+  }
+
+  .app-navigation a {
+    width: auto !important;
+    flex: 0 0 auto;
+    gap: 6px !important;
+    padding: 8px !important;
+  }
+
+  .app-navigation a span {
+    display: none;
+  }
+
+  .app-content {
+    min-width: 0;
+  }
+
+  .dashboard-page {
+    padding: 22px 14px 36px;
+  }
+
+  .market-toolbar-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .candlestick-chart-canvas {
+    height: 390px;
+  }
+
+  .chart-loading {
+    height: 426px;
+  }
+}
